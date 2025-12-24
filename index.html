@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--bootstrap link-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .caveat-font {
+            font-family: "Caveat", cursive;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-size: 100px;
+            font-style: normal;
+        }
+
+        :root {
+            --dark: #2c2e33;
+            --accent: orangered;
+            --muted: #f7f4f3;
+            --text: #333;
+        }
+
+        .body {
+            font-family: "Poppins", sans-serif;
+            color: var(--text);
+            background: var(--muted);
+        }
+
+        .links {
+            text-align: center;
+            font-size: 25px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+
+        }
+
+        .links a {
+            color: var(--text);
+            font-weight: 600;
+            margin: 0 12px;
+            text-decoration: none;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .links a.active {
+            color: var(--accent);
+            /* border-bottom: solid 3px var(--accent);*/
+        }
+
+        .img-wrap {
+            height: 500px;
+            overflow: hidden;
+            border-radius: 2px;
+
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+
+        }
+
+        .card-img {
+            border-radius: 10px;
+        }
+
+        .btn {
+            width: 300px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--text);
+            background: pink;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 0px;
+        }
+
+        .img-thumbnail {
+
+            border-radius: 50px;
+
+        }
+
+        .myheight1 {
+            height: 300px;
+            width: 400px;
+        }
+
+        .profile-img {
+            width: 200px;
+            border-radius: 100px;
+        }
+
+
+
+        /* Black card */
+        .book-card {
+            width: 350px;
+            height: 270px;
+            background: url("https://themewagon.github.io/yummy/img/sidebar-img/6.jpg");
+            background-size: cover;
+            background-color: black;
+            opacity: 0.8;
+            color: #fff;
+            border-radius: 25px;
+            padding: 50px 20px;
+        }
+
+        /* Title */
+        .book-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        /* Subtitle */
+        .book-subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        /* BUY NOW button */
+        .buy-btn {
+            background: transparent;
+            border: 2px solid #ff4d2d;
+            color: #ff4d2d;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #ff4d2d;
+            color: #fff;
+        }
+
+        /* Newsletter box */
+        .newsletter-box {
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        /* Pink Title Strip */
+        .newsletter-title {
+            background: #ffd6d6;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .newsletter-title h6 {
+            font-weight: 600;
+        }
+
+        /* Input */
+        .email-input {
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+
+        /* SEND button */
+        .send-btn {
+            background: #ffd6d6;
+            border: none;
+            padding: 10px 18px;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            font-size: 18px;
+        }
+
+        .send-btn:hover {
+            background: #f5bcbc;
+        }
+
+        /* Blog Images */
+        .blog-img {
+            border-radius: 20px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Post Meta (author, date, icons) */
+        .post-meta {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .post-meta span {
+            margin-left: 15px;
+            color: #888;
+        }
+
+        /* Blog Title */
+        .post-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 10px 0;
+            line-height: 1.3;
+        }
+
+        /* Post Text */
+        .post-text {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Continue Reading Button */
+        .continue-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: #ee6c4d;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .continue-btn:hover {
+            text-decoration: underline;
+        }
+
+        .continue {
+            color: #6777ef;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .continue:hover {
+            text-decoration: underline;
+        }
+
+        /* Insta Gallery */
+        .insta-gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .insta-item {
+            position: relative;
+        }
+
+        .insta-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 102, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #fff;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .insta-item:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-overlay i {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        /* Social Links */
+        .social-links a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .social-links a:hover {
+            color: #ff6600;
+
+        }
+
+        .back-top {
+            display: block;
+            position: fixed;
+            bottom: 40px;
+            text-decoration: none;
+            border: transparent;
+            right: 700px;
+            background-color: orangered;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!--NAVBAR-->
+        <nav class="navbar navbar-expand-lg top-nav">
+            <div class="container">
+                <div class="logo">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-linkedin-in"></i>
+
+
+                </div>
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+
+                <form role="signin">
+                    <input class="form-control me-2" type="sign in" placeholder="Signin" aria-label="Signin" />
+                </form>
+                <form class="d-flex" role="sign up">
+                    <input class="form-control me-2" type="signup " placeholder="Signin" aria-label="Signup" />
+                </form>
+            </div>
+        </nav>
+        <!--navbar ends here-->
+
+        <!--main section(Start)-->
+        <main class="container mt-5 mb-4 ">
+
+            <div class="text-center">
+                <h2 class="caveat-font">Yummy Blog</h2>
+                <div class="links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Pages</a>
+                    <a href="#">Features</a>
+                    <a href="#">Categories</a>
+                    <a href="#">Archive</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </main>
+        <!--Images-->
+        <div class="container-fluid">
+            <div class="row g-3 align-items-stretch">
+                <!-- Column1 -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="img-wrap">
+                        <img src="https://themewagon.github.io/yummy/img/bg-img/slide-2.jpg">
+                    </div>
+                </div>
+                <!-- Column 2-->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="img-wrap">
+                        <img src="https://themewagon.github.io/yummy/img/bg-img/slide-3.jpg">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="img-wrap">
+                        <img src="https://themewagon.github.io/yummy/img/bg-img/slide-4.jpg">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="img-wrap">
+                        <img src="https://themewagon.github.io/yummy/img/bg-img/slide-4.jpg">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Main section (end)-->
+        <!--Cards section(START)-->
+        <div class="container mt-5 mb-4">
+            <div class="row justify-content-between ">
+                <div class="col  me-2">
+                    <img src="https://themewagon.github.io/yummy/img/catagory-img/1.jpg" class="card-img ">
+
+                </div>
+                <div class="col   me-2">
+                    <img src="https://themewagon.github.io/yummy/img/catagory-img/2.jpg" class="card-img ">
+                </div>
+                <div class="col  me-2">
+                    <img src="https://themewagon.github.io/yummy/img/catagory-img/3.jpg" class="card-img ">
+                </div>
+            </div>
+
+        </div>
+        <!--Card section (END)-->
+        <!--Main Grid Section(START)-->
+        <div class="container my-5">
+            <div class="row ">
+                <!--Left posts-->
+                <div class="col-md-8">
+                    <div>
+                        <img src="https://themewagon.github.io/yummy/img/blog-img/1.jpg" class="img-thumbnail">
+                    </div>
+                    <!--Article Title-->
+                    <h2 class="fw-bold">
+                        Boil The Kettle And Make A Cup Of Tea Folks, This Is Going To Be A Big One!
+                    </h2>
+                    <p class="text-muted mt-2">
+                        Tiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <!--Posts-Grid-->
+
+                    <div class="row gy-4">
+                        <!--Post 1-->
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <img src="https://themewagon.github.io/yummy/img/blog-img/2.jpg"
+                                    class="card-img-top rounded">
+                                <div class="mt-2">
+                                    <small class="text-muted">By Marian | May 19, 2017</small>
+                                    <h5 class="mt-2">
+                                        Where To Get The Best Sunday Roast In The Cotswolds
+                                    </h5>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!--Post 2-->
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <img src="https://themewagon.github.io/yummy/img/blog-img/3.jpg"
+                                    class="card-img-top rounded">
+                                <div class="mt-2">
+                                    <small class="text-muted">By Marian | May 19, 2017</small>
+                                    <h5 class="mt-2">
+                                        The Top Breakfast and Brunch Spots in Hove,Brighton
+                                    </h5>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!--Post3-->
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <img src="https://themewagon.github.io/yummy/img/blog-img/4.jpg"
+                                    class="card-img-top rounded">
+                                <div class="mt-2">
+                                    <small class="text-muted">By Marian | May 19, 2017</small>
+                                    <h5 class="mt-2">
+                                        Where To Get The Best Sunday Roast In The Cotswolds
+                                    </h5>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!--post4-->
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <img src="https://themewagon.github.io/yummy/img/blog-img/5.jpg"
+                                    class="card-img-top rounded">
+                                <div class="mt-2">
+                                    <small class="text-muted">By Marian | May 19, 2017</small>
+                                    <h5 class="mt-2">
+                                        Where To Get The Best Sunday Roast In The Cotswolds
+                                    </h5>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!--Posts Grid Ends here-->
+                    <div class="row">
+
+                        <!-- Blog Post Card 1 -->
+                        <div class="col-md-12 mb-5">
+                            <div class="row g-4 align-items-center">
+
+                                <!-- Image -->
+                                <div class="col-md-5">
+                                    <img src="https://themewagon.github.io/yummy/img/blog-img/6.jpg"
+                                        class="img-fluid blog-img" alt="">
+                                </div>
+
+                                <!-- Content -->
+                                <div class="col-md-7">
+                                    <p class="post-meta">
+                                        By Marian | May 19, 2017
+                                        <span><i class="fa-regular fa-heart"></i> 10</span>
+                                        <span><i class="fa-regular fa-message"></i> 12</span>
+                                    </p>
+
+                                    <h3 class="post-title">
+                                        The 10 Best Bars By The Seaside In Blackpool, UK
+                                    </h3>
+
+                                    <p class="post-text">
+                                        Tiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                                        veniam,
+                                        quis nostrud exercitation.
+                                    </p>
+
+                                    <a href="#" class="continue-btn">Continue Reading...</a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Blog Post Card 2 -->
+                        <div class="col-md-12 mb-5">
+                            <div class="row g-4 align-items-center">
+
+                                <div class="col-md-5">
+                                    <img src="https://themewagon.github.io/yummy/img/blog-img/7.jpg"
+                                        class="img-fluid blog-img" alt="">
+                                </div>
+
+                                <div class="col-md-7">
+                                    <p class="post-meta">
+                                        By Marian | May 19, 2017
+                                        <span> 10</span>
+                                        <span> 12</span>
+                                    </p>
+
+                                    <h3 class="post-title">
+                                        How To Get A Narcissist To Feel Empathy
+                                    </h3>
+
+                                    <p class="post-text">
+                                        Tiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                                        veniam, quis nostrud exercitation.
+                                    </p>
+
+                                    <a href="#" class="continue-btn">Continue Reading...</a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Blog Post Card 3 -->
+                        <div class="col-md-12 mb-5">
+                            <div class="row g-4 align-items-center">
+
+                                <div class="col-md-5">
+                                    <img src="https://themewagon.github.io/yummy/img/blog-img/8.jpg"
+                                        class="img-fluid blog-img" alt="">
+                                </div>
+
+                                <div class="col-md-7">
+                                    <p class="post-meta">
+                                        By Marian | May 19, 2017
+                                        <span> 10</span>
+                                        <span> 12</span>
+                                    </p>
+
+                                    <h3 class="post-title">
+                                        Bristol’s 10 Amazing Weekend Brunches And Late Breakfasts
+                                    </h3>
+
+                                    <p class="post-text">
+                                        Tiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                                        veniam,
+                                        quis nostrud exercitation.
+                                    </p>
+
+                                    <a href="#" class="continue-btn">Continue Reading...</a>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- Blog Post Card 4 -->
+                        <div class="col-md-12 mb-5">
+                            <div class="row g-4 align-items-center">
+
+                                <div class="col-md-5">
+                                    <img src="https://themewagon.github.io/yummy/img/blog-img/9.jpg"
+                                        class="img-fluid blog-img" alt="">
+                                </div>
+
+                                <div class="col-md-7">
+                                    <p class="post-meta">
+                                        By Marian | May 19, 2017
+                                        <span> 10</span>
+                                        <span> 12</span>
+                                    </p>
+
+                                    <h3 class="post-title">
+                                        10 Of The Best Places To Eat In Liverpool, England
+                                    </h3>
+
+                                    <p class="post-text">
+                                        Tiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                                        veniam, quis nostrud exercitation.
+                                    </p>
+
+                                    <a href="#" class="continue-btn">Continue Reading...</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    </section>
+
+
+
+                    <!--RIGHT SIDEBAR(Four columns)-->
+
+                </div>
+                <!--about Me section-->
+                <div class="col-md-4">
+                    <div class="about-card text-center p-4">
+                        <div class="about-header">
+                            <h5>About Me</h5>
+                        </div>
+
+                        <img src="https://themewagon.github.io/yummy/img/about-img/1.jpg " class="profile-img ">
+                        <h5 class="mt-3 caveat-font fs-1"> Shophia Bernard</h5>
+                        <p class="text-muted px-2">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde, quas.
+                        </p>
+                        <button class="btn subscribe-btn w-100 mt-5">
+                            Subscribe & Follow
+                        </button>
+                        <div class="social-icons mt-3 p-4 ">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <i class="fa-brands fa-twitter"></i>
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <i class="fa-brands fa-youtube "></i>
+                            <i class="fa-brands fa-instagram "></i>
+                        </div>
+
+                    </div>
+                    <!-- POPULAR POSTS -->
+                    <h5 class="fw-bold btn m-2 p-2">Popular Posts</h5>
+                    <!--Image1-->
+                    <div class="d-flex mb-3">
+                        <img src="https://themewagon.github.io/yummy/img/sidebar-img/1.jpg" width="150"
+                            class="rounded me-3">
+                        <div>
+                            <p class="mb-1 fw-semibold small">Top Wineries To Visit In England</p>
+                            <small class="text-muted">Tuesday, October 3, 2017</small>
+                        </div>
+                    </div>
+                    <!--Image2-->
+                    <div class="d-flex mb-3">
+                        <img src="https://themewagon.github.io/yummy/img/sidebar-img/2.jpg" width="150"
+                            class="rounded me-3">
+                        <div>
+                            <p class="mb-1 fw-semibold small">The 8 Best Gastro Pubs in Bath</p>
+                            <small class="text-muted">Tuesday, October 3, 2017</small>
+                        </div>
+                    </div>
+                    <!--Image3-->
+                    <div class="d-flex mb-3">
+                        <img src="https://themewagon.github.io/yummy/img/sidebar-img/3.jpg" width="150"
+                            class="rounded me-3">
+                        <div>
+                            <p class="mb-1 fw-semibold small">Zermatt Unplugged the best Festival.</p>
+                            <small class="text-muted">Tuesday, October 3, 2017</small>
+                        </div>
+                    </div>
+                    <!--Image4-->
+                    <div class="d-flex mb-3">
+                        <img src="https://themewagon.github.io/yummy/img/sidebar-img/4.jpg" width="150"
+                            class="rounded me-3">
+                        <div>
+                            <p class="mb-1 fw-semibold small">Harrogate's Top 10 Independent Eats.</p>
+                            <small class="text-muted">Tuesday, October 3, 2017</small>
+                        </div>
+                    </div>
+                    <!--Image5-->
+                    <div class="d-flex mb-3">
+                        <img src="https://themewagon.github.io/yummy/img/sidebar-img/5.jpg" width="150"
+                            class="rounded me-3">
+                        <div>
+                            <p class="mb-1 fw-semibold small">Eating Out on A Budget Oxford</p>
+                            <small class="text-muted">Tuesday, October 3, 2017</small>
+                        </div>
+                    </div>
+                    <!--Cooking Card-->
+                    <div class="book-card text-center p-5 shadow">
+                        <h2 class="book-title mb-3">Cooking Book</h2>
+                        <p class="book-subtitle">
+                            Buy Book Online Now!
+                        </p>
+                        <button class="buy-btn mt-4">
+                            Buy Now!
+                        </button>
+                    </div>
+                    <div class="newsletter-box text-center shadow-sm p-4">
+                        <!--Pink title strip-->
+                        <div class="newsletter-title mb-4">
+                            <h6 class="m-0">Newsletter</h6>
+                        </div>
+                        <p class="text-muted">
+                            Subscribe our Newsletter for getting notification about new updates, information, discount
+                            etc.
+                        </p>
+                        <!--Input + button -->
+                        <div class="input-group mt-3">
+                            <input type="email" class="form-control email-input" placeholder="your email">
+                            <button class=" send-btn">
+                                <i class="fa-solid fa-file-import"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Main Grid Section(END)-->
+        </div>
+        <!-- Instagram Gallery Section -->
+        <section class="insta-gallery">
+            <div class="container-fluid px-0">
+                <div class="row g-0">
+                    <!--img1-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/3.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!--img2-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/4.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!--img3-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/5.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!--img4-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/6.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!--img5-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/1.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!--img6-->
+                    <div class="col-md-2 col-4">
+                        <div class="insta-item">
+                            <img src="https://themewagon.github.io/yummy/img/instagram-img/2.jpg" class="img-fluid"
+                                alt="">
+                            <div class="insta-overlay">
+                                <i class="fa-brands fa-instagram"></i>
+                                <p>Follow me</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Social Media Links Section -->
+        <section class="social-links text-center py-4 mb-2">
+            <a href="#"><i class="fa-brands fa-facebook"></i> FACEBOOK</a>
+            <a href="#"><i class="fa-brands fa-twitter"></i> TWITTER</a>
+            <a href="#"><i class="fa-brands fa-google"></i> GOOGLE+</a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i>LINKEDIN</a>
+            <a href="#"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
+            <a href="#"><i class="fa-brands fa-youtube"></i> YOUTUBE</a>
+        </section>
+
+
+        <div class="text-center">
+            <h2 class="caveat-font">Yummy Blog</h2>
+            <div class="links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Pages</a>
+                <a href="#">Features</a>
+                <a href="#">Categories</a>
+                <a href="#">Archive</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <!--Footer section (START)-->
+        <footer>
+            <div class="col d-flex justify-content-center ">
+                <!--<button class="back-top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>-->
+                <p class="mt-2">Copyright @ 2018 All Rights are reserved|This Template is Made with
+                    <i class="fa-regular fa-heart"></i>colorlib
+                </p>
+            </div>
+
+        </footer>
+        <!--Footer section(END)-->
+    </div>
+    </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
